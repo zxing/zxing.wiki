@@ -87,8 +87,6 @@ _Path syntax is different on Windows. Here and elsewhere you will need to use ';
 1. Log in to `oss.sonatype.org` and finish the release (http://central.sonatype.org/pages/releasing-the-deployment.html).
 1. Update the release on Github
 1. Announce the release on the mailing list
-1. For the Barcode Scanner app (`android`), update `parent` version to be the new snapshot release and commit
-1. Likewise for `android-integration`, `android-core`, but both `parent` and `version`
 1. To immediately publish a next snapshot, `mvn -s private-settings.xml clean deploy`
 1. To get the site ready, first go back to the tag, `git checkout -f tags/zxing-x.y.z`
 1. `mvn clean site`
