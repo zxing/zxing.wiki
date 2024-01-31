@@ -77,17 +77,15 @@ _Path syntax is different on Windows. Here and elsewhere you will need to use ';
 
 ## Project Developers Only: Release Process
 
-1. For the Barcode Scanner app (`android`), update `parent` version to be the upcoming release
-1. Likewise for `android-integration`, `android-core`, `zxing.appspot.com`, but both `parent` and `version`
+1. For `android-integration`, `android-core`, `zxing.appspot.com`, (and `zxingorg`?) manually update `parent` and `version` to the upcoming release
 1. Commit locally only
 1. Update the current milestone in Github as needed and close it
 1. `unset ANDROID_HOME` so as to not release Android apps
-1. `mvn -s private-settings.xml clean release:clean release:prepare` and optionally add `-DreleaseVersion=x.y.z -DdevelopmentVersion=a.b.c-SNAPSHOT` if the answer is not the one Maven guesses and you want to avoid repeating the answer
-1. If all is well, `mvn -Darguments="-Dgpg.passphrase=..." -s private-settings.xml release:perform`
+1. `mvn -s -P \!appspot private-settings.xml clean release:clean release:prepare` and optionally add `-DreleaseVersion=x.y.z -DdevelopmentVersion=a.b.c-SNAPSHOT` if the answer is not the one Maven guesses and you want to avoid repeating the answer
+1. If all is well, `mvn -P \!appspot -Darguments="-Dgpg.passphrase=..." -s private-settings.xml release:perform`
 1. Log in to `oss.sonatype.org` and finish the release (http://central.sonatype.org/pages/releasing-the-deployment.html).
 1. Update the release on Github
-1. Announce the release on the mailing list
-1. Restore Android and AppSpot modules `version` and `parent` to latest SNAPSHOT, like they were manually modified above
+1. Restore modules `version` and `parent` to latest SNAPSHOT, like they were manually modified above
 1. To immediately publish a next snapshot, `mvn -s private-settings.xml clean deploy`
 1. To get the site ready, first go back to the tag, `git checkout -f tags/zxing-x.y.z`
 1. `mvn clean site`
