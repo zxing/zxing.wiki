@@ -81,9 +81,13 @@ _Path syntax is different on Windows. Here and elsewhere you will need to use ';
 1. Commit locally only
 1. Update the current milestone in Github as needed and close it
 1. `unset ANDROID_HOME` so as to not release Android apps
-1. `mvn -s -P \!appspot private-settings.xml clean release:clean release:prepare` and optionally add `-DreleaseVersion=x.y.z -DdevelopmentVersion=a.b.c-SNAPSHOT` if the answer is not the one Maven guesses and you want to avoid repeating the answer
-1. If all is well, `mvn -P \!appspot -Darguments="-Dgpg.passphrase=..." -s private-settings.xml release:perform`
-1. Log in to `oss.sonatype.org` and finish the release (http://central.sonatype.org/pages/releasing-the-deployment.html).
+1. Make sure you have a GitHub PAT available with access to the repo, as it will be your GitHub 'password' when prompted by the release process
+1. You will need a `private-settings.xml` file with Sonatype repo credentials; see https://central.sonatype.org/publish/generate-portal-token/
+1. `mvn -P\!appspot -s private-settings.xml clean release:clean release:prepare` and optionally add `-DreleaseVersion=x.y.z -DdevelopmentVersion=a.b.c-SNAPSHOT` if the answer is not the one Maven guesses and you want to avoid repeating the answer
+1. If all is well, `mvn -B -P\!appspot -Darguments="-Dgpg.passphrase=..." -s private-settings.xml release:perform`
+1. Find legacy staging repo details at https://ossrh-staging-api.central.sonatype.com/manual/search/repositories?ip=any&profile_id=com.google.zxing
+1. POST a request with something like this to transfer artifact: `curl -v -X POST -u "username:token" https://ossrh-staging-api.central.sonatype.com/manual/upload/repository/(username)/(IP)/com.google.zxing--default-repository`
+1. Log in to [`central.sonatype.org`](https://central.sonatype.com/) and finish the release.
 1. Update the release on Github
 1. Restore modules `version` and `parent` to latest SNAPSHOT, like they were manually modified above
 1. To immediately publish a next snapshot, `mvn -s private-settings.xml clean deploy`
