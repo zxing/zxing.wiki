@@ -165,7 +165,7 @@ END:VEVENT
 
 ## Wi-Fi Network config (Android, iOS 11+)
 
-We propose a syntax like "MECARD" for specifying wi-fi configuration. Scanning such a code would, after prompting the user, configure the device's Wi-Fi accordingly. Example:
+We propose a syntax like "MECARD" for specifying Wi-Fi configuration. Scanning such a code would, after prompting the user, configure the device's Wi-Fi accordingly. Example:
 
 ```
 WIFI:T:WPA;S:mynetwork;P:mypass;;
